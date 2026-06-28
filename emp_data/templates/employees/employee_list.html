@@ -1,0 +1,48 @@
+{% extends 'employees/base.html' %}
+{% block content %}
+<h2> Employee List</h2>
+
+<div>
+    <table class="table table-hover table-borderless align-middle">
+  <thead>
+    <tr class="border-bottom">
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Department</th>
+      <th scope="col">Salary</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for employee in page_obj %}
+    <tr>
+      <td>{{ employee.name }}</td>
+      <td>{{ employee.email }}</td>
+      <td>{{ employee.department }}</td>
+      <td>{{ employee.salary }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-secondary me-1" href="{% url 'employee_detail' employee.id %}">View</a>
+        <a class="btn btn-sm btn-outline-primary me-1" href="{% url 'employee_update' employee.id %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'employee_delete' employee.id %}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<div class="pagination d-flex align-items-center gap-2 mt-3">
+    {% if page_obj.has_previous %}
+        <a href="?page=1" class="btn btn-sm btn-outline-secondary">First</a>
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-outline-secondary">Previous</a>
+    {% endif %}
+
+    <span class="text-muted mx-2">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn-sm btn-outline-secondary">Next</a>
+        <a href="?page={{ page_obj.paginator.num_pages }}" class="btn btn-sm btn-outline-secondary">Last</a>
+    {% endif %}
+</div>
+
+{% endblock %}
